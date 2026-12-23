@@ -1,0 +1,29 @@
+{
+  "_comentario": "Umbrales de las alertas de turno. Se cambian aqui, no en el codigo.",
+  "prioridad_por_nivel_servicio": {
+    "Elite": "P1",
+    "Critical": "P2",
+    "Standard": "P3",
+    "Standby": "P3"
+  },
+  "cola_sin_consumidor": {
+    "activa": true,
+    "mensajes_minimos": 1,
+    "prioridad": "P1"
+  },
+  "dlq_acumulada": {
+    "activa": true,
+    "mensajes_minimos": 100,
+    "prioridad": "P2"
+  },
+  "duracion_al_alza": {
+    "activa": true,
+    "umbral_pct": 50,
+    "prioridad": "P2"
+  },
+  "tasa_exito_baja": {
+    "activa": true,
+    "umbral_pct": 100,
+    "ignorar_dias_sin_ejecuciones_esperadas": true
+  }
+}

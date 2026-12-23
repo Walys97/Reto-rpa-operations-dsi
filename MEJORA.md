@@ -1,0 +1,11 @@
+# LO QUE NADIE ME PIDIÓ
+
+**Qué encontré.** El monitoreo solo vigila la tasa de éxito, y por eso es ciego a casi todo lo que pasó aquí. Tres problemas reales estuvieron días sin que nadie los viera: la cola de radicación llevaba 2 días y 9 horas con 1030 mensajes y ningún consumidor, la dead-letter de facturación acumuló 3200 facturas en 4 días, y `bot_autorizaciones` duplicó su duración mostrando 100% de éxito. A cambio, el tablero sí genera un falso positivo cada fin de semana con el 0% de kardex, que es la forma más rápida de enseñarle a un equipo a no mirar las alertas.
+
+**Por qué ese y no otro.** Porque explica lo peor del incidente: el bot murió a las 9:31 de la noche del viernes y nos enteramos el lunes a las 7:15 por un correo del cliente. Ampliar la memoria arregla esta caída; cerrar la ceguera del tablero acorta todas las siguientes. Y es lo único de la lista que puedo dejar hecho hoy sin permisos que no tengo: es un chequeo de solo lectura.
+
+**Qué hice.** `alertas_turno.py`, con cuatro reglas: cola de trabajo sin consumidor, dead-letter acumulada, duración al alza aunque el éxito siga en 100%, y tasa baja priorizada por nivel de servicio contratado ignorando los días sin ejecuciones esperadas. Los umbrales viven en `reglas_alertas.json`, no en el código. Devuelve código de salida 1 si hay algún P1, que es lo que permite engancharlo a un programador de tareas al abrir cada turno.
+
+**Cómo comprobé que funciona.** Corrido sobre los anexos levanta exactamente los cuatro hallazgos reales, con la misma prioridad que les di en el triage, no levanta kardex y devuelve 1 (ver `SALIDA_ALERTAS.txt`). Cinco pruebas en `test_alertas_turno.py` lo fijan: una comprueba que la cola huérfana se detecta como P1, otra que el falso positivo del fin de semana no vuelve, y otra que cambiar un umbral desde el JSON apaga la alerta sin tocar código.
+
+**Qué le falta.** Lee archivos, no consulta RabbitMQ ni el tablero en vivo. Sin histórico no distingue un pico puntual de una tendencia sostenida. No deduplica: si la cola sigue huérfana mañana, vuelve a alertar igual. Falta acordar a quién notifica y por qué canal. Y el umbral de 100 mensajes en dead-letter lo puse yo: habría que negociarlo por cliente y nivel de servicio.
