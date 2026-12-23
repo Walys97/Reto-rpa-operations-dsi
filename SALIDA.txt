@@ -1,0 +1,49 @@
+======================================================================
+RESUMEN DE TURNO - bot_radicacion_eps y tablero general
+======================================================================
+
+1. ANEXO A - LINEAS POR NIVEL
+   DEBUG     2
+   INFO     20
+   WARN      4
+   ERROR    12
+   FATAL     1
+   Nota: el log declara 187 lineas ERROR identicas omitidas.
+   Total real estimado de ERROR: 199
+
+   Primer ERROR
+   UTC      : 2026-10-17 02:31:14
+   Colombia : 2026-10-16 21:31:14  (UTC-5)
+   Detalle  : [kernel] Out of memory: Killed process 20614 (python3) total-vm:15914208kB anon-rss:15502112kB
+
+2. ANEXO A - LINEAS CON DATOS DE PACIENTE (ENMASCARADAS)
+   Encontradas: 2
+   2026-10-17 02:09:31 UTC DEBUG [worker-1] payload=FE-88612 paciente_id=[DOCUMENTO OCULTO] nombre="[NOMBRE OCULTO]" dx=C** valor=2840000
+   2026-10-17 02:09:44 UTC DEBUG [worker-1] payload=FE-88613 paciente_id=[DOCUMENTO OCULTO] nombre="[NOMBRE OCULTO]" dx=I** valor=5120000
+
+3. ANEXO B - BOTS CON DURACION AL ALZA (>50% vs. sus 3 primeros dias)
+   bot_autorizaciones           Elite      22.0 min ->  44.0 min  (+100.0%)
+
+4. ANEXO B - DIAS CON TASA DE EXITO BAJO 100%
+   (se excluyen los dias sin ejecuciones esperadas)
+   2026-10-14  bot_informes_internos        DSI interno Standard  0%
+   2026-10-15  bot_facturacion_electronica  Cliente B   Critical  92%
+   2026-10-16  bot_facturacion_electronica  Cliente B   Critical  92%
+   2026-10-16  bot_informes_internos        DSI interno Standard  0%
+   2026-10-17  bot_facturacion_electronica  Cliente B   Critical  92%
+   2026-10-17  bot_informes_internos        DSI interno Standard  0%
+   2026-10-17  bot_radicacion_eps           Cliente A   Elite     0%
+   2026-10-18  bot_facturacion_electronica  Cliente B   Critical  92%
+   2026-10-18  bot_informes_internos        DSI interno Standard  0%
+   2026-10-18  bot_radicacion_eps           Cliente A   Elite     0%
+   2026-10-19  bot_facturacion_electronica  Cliente B   Critical  92%
+   2026-10-19  bot_informes_internos        DSI interno Standard  0%
+   2026-10-19  bot_radicacion_eps           Cliente A   Elite     0%
+
+5. ANEXO C - COLAS EN RIESGO
+   Colas de trabajo con mensajes esperando y 0 consumidores:
+      q.radicacion.eps                 1030 mensajes   mas antiguo: 2 dias 9 horas
+   Colas dead-letter con mas de 100 mensajes:
+      q.facturacion.electronica.dlq    3200 mensajes   mas antiguo: 4 dias 2 horas
+
+======================================================================
