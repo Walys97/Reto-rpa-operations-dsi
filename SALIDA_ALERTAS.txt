@@ -1,4 +1,4 @@
-ALERTAS DE TURNO - 6 alerta(s)
+ALERTAS DE TURNO - 7 alerta(s)
 ----------------------------------------------------------------------
 P1  tasa_exito_baja        bot_radicacion_eps
     3 dias bajo 100% (2026-10-17 a 2026-10-19), nivel Elite
@@ -8,6 +8,8 @@ P2  duracion_al_alza       bot_autorizaciones
     22.0 min -> 44.0 min (+100.0%) con 100% de exito
 P2  tasa_exito_baja        bot_facturacion_electronica
     5 dias bajo 100% (2026-10-15 a 2026-10-19), nivel Critical
+P2  cola_atrasada          q.autorizaciones
+    268 mensajes con 1 hora 12 minutos de atraso pese a tener 2 consumidor(es)
 P2  dlq_acumulada          q.facturacion.electronica.dlq
     3200 mensajes descartados, el mas antiguo lleva 4 dias 2 horas
 P3  tasa_exito_baja        bot_informes_internos

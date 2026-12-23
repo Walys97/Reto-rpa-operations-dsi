@@ -17,12 +17,33 @@ Solo biblioteca estandar. Los umbrales estan en reglas_alertas.json.
 
 import json
 import os
+import re
 import sys
 
 import resumen_turno as rt
 
 ARCHIVO_REGLAS = "reglas_alertas.json"
 ORDEN = {"P1": 0, "P2": 1, "P3": 2}
+
+# El anexo C trae la antiguedad como texto: "2 dias 9 horas", "3 minutos".
+RE_EDAD = re.compile(r"(\d+)\s*(dias?|horas?|minutos?)")
+
+
+def edad_en_horas(texto):
+    """Convierte la antiguedad del anexo C a horas. Devuelve None si la cola
+    no trae dato (el anexo pone un guion cuando esta vacia)."""
+    total = 0.0
+    encontrado = False
+    for cantidad, unidad in RE_EDAD.findall(texto):
+        cantidad = int(cantidad)
+        encontrado = True
+        if unidad.startswith("dia"):
+            total += cantidad * 24
+        elif unidad.startswith("hora"):
+            total += cantidad
+        else:
+            total += cantidad / 60
+    return total if encontrado else None
 
 
 def cargar_reglas(ruta=ARCHIVO_REGLAS):
@@ -100,6 +121,28 @@ def evaluar(carpeta="anexos", reglas=None):
                 "detalle": "{} dias bajo 100% ({} a {}), nivel {}".format(
                     len(fechas), min(fechas), max(fechas), nivel_de.get(bot, "?")),
             })
+
+    # Regla 5. Cola que se esta atrasando aunque tenga consumidores.
+    # Las reglas anteriores solo ven una cola cuando se queda sin consumidor.
+    # q.autorizaciones tiene dos y aun asi acumula 268 mensajes: entra mas
+    # trabajo del que alcanza a salir. Ninguna otra regla la ve.
+    r = reglas.get("cola_atrasada", {})
+    if r.get("activa"):
+        for c in colas:
+            if c["cola"].endswith(".dlq") or c["consumidores"] == 0:
+                continue  # esos casos ya los cubren las reglas 1 y 2
+            if c["mensajes_listos"] == 0:
+                continue
+            horas = edad_en_horas(c["edad_mensaje_mas_antiguo"])
+            if horas is not None and horas > r["horas_maximas"]:
+                alertas.append({
+                    "prioridad": r["prioridad"],
+                    "regla": "cola_atrasada",
+                    "objeto": c["cola"],
+                    "detalle": "{} mensajes con {} de atraso pese a tener {} consumidor(es)".format(
+                        c["mensajes_listos"], c["edad_mensaje_mas_antiguo"],
+                        c["consumidores"]),
+                })
 
     alertas.sort(key=lambda a: (ORDEN.get(a["prioridad"], 9), a["objeto"]))
     return alertas

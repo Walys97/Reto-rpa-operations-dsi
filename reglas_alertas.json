@@ -16,6 +16,11 @@
     "mensajes_minimos": 100,
     "prioridad": "P2"
   },
+  "cola_atrasada": {
+    "activa": true,
+    "horas_maximas": 1,
+    "prioridad": "P2"
+  },
   "duracion_al_alza": {
     "activa": true,
     "umbral_pct": 50,
